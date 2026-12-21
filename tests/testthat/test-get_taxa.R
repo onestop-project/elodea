@@ -40,3 +40,21 @@ test_that("get_taxa() filters on origin", {
   expect_true("denormed classification" %in% taxa_raw$origin)
   expect_false(any(c("kingdom", "phylum") %in% taxa$acceptedTaxonRank))
 })
+
+test_that("get_taxa() retrieves the correct accepted info", {
+  skip_if_offline()
+  vcr::local_cassette("taxa_albania")
+
+  datasetKey <- 24478
+  taxa <- get_taxa(datasetKey)
+
+  synonym_record <-
+    taxa |>
+    dplyr::filter(.data$scientificName == "Acacia cyanophylla")
+
+  expect_identical(synonym_record$usage_id, "9CMQ7")
+  expect_identical(synonym_record$acceptedKey, "64BRL")
+  expect_identical(
+    synonym_record$acceptedName, "Acacia saligna (Labill.) H.L.Wendl."
+    )
+})
