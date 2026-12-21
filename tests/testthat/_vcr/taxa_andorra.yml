@@ -10,7 +10,7 @@ http_interactions:
       cache-control: no-cache, no-store, must-revalidate, private
       content-encoding: gzip
       content-type: application/json
-      date: Mon, 21 Dec 2026 11:13:36 GMT
+      date: Mon, 21 Dec 2026 15:43:18 GMT
       pragma: no-cache
       vary:
       - Cookie, Accept, Accept-Encoding, Accept-Language, User-Agent
@@ -20,7 +20,7 @@ http_interactions:
       - 1.1 varnish (Varnish/7.1)
       x-backend: api_read_only
       x-cache: miss_cached
-      x-varnish: '99690755'
+      x-varnish: '131576165'
     body:
       string: '{"offset":0,"limit":1000,"total":84,"result":[{"id":"x35","classification":[{"id":"x35","name":"Animalia","rank":"kingdom","label":"Animalia","labelHtml":"Animalia"}],"usage":{"createdBy":10,"modifiedBy":10,"datasetKey":29121,"id":"x35","verbatimKey":26,"name":{"createdBy":10,"modifiedBy":10,"datasetKey":29121,"id":"x34","verbatimKey":26,"namesIndexId":9237,"scientificName":"Animalia","rank":"kingdom","uninomial":"Animalia","code":"zoological","origin":"denormed
         classification","type":"scientific","parsed":true,"notho":[]},"status":"accepted","origin":"denormed
@@ -380,7 +380,7 @@ http_interactions:
         virescens</i> J.Presl"},"label":"Eragrostis mexicana subsp. virescens","labelHtml":"<i>Eragrostis
         mexicana</i> subsp. <i>virescens</i>"},"issues":["synonym rank differs","nomenclatural
         code inferred","missing authorship","url invalid","synonym data moved"]}],"empty":false,"last":true}'
-  recorded_at: 2026-12-21 11:13:36
+  recorded_at: 2026-12-21 15:43:18
 - request:
     method: GET
     uri: https://api.checklistbank.org/dataset/3LXR
@@ -388,7 +388,7 @@ http_interactions:
     status: 200
     headers:
       accept-ranges: bytes
-      age: '98027'
+      age: '114209'
       cache-control: public, max-age=604800, s-maxage=604800
       content-encoding: gzip
       content-length: '45022'
@@ -402,7 +402,7 @@ http_interactions:
       - 1.1 varnish (Varnish/7.1)
       x-backend: api_read_only
       x-cache: hit_cached
-      x-varnish: 99553573 925078422
+      x-varnish: 131804444 925078422
     body:
       string: '{"created":"2026-11-20T20:01:01.811359","createdBy":466,"modified":"2026-11-26T11:38:52.343376","modifiedBy":101,"key":317037,"sourceKey":3,"type":"taxonomic","origin":"xrelease","attempt":662,"imported":"2026-11-22T04:15:17.887719","size":8506650,"doi":"10.48580/dgzzc","title":"Catalogue
         of Life","alias":"COL26.11 XR","description":"The Catalogue of Life is building
@@ -1832,7 +1832,7 @@ http_interactions:
         Aalbu, R., Abbott, J., Abreu, C., Acero P, A., et al. (2026). <span style=\"font-style:
         italic\">Catalogue of Life</span> (2026-11-20 XR). Catalogue of Life Foundation,
         Amsterdam, Netherlands. https://doi.org/10.48580/dgzzc</div>","private":false}'
-  recorded_at: 2026-12-21 11:13:36
+  recorded_at: 2026-12-21 15:43:18
 - request:
     method: GET
     uri: https://api.checklistbank.org/dataset/317037/match/nameusage?q=Acanthoscelides+obtectus+%28Say%2C+1831%29&verbose=false
@@ -1840,7 +1840,7 @@ http_interactions:
     status: 200
     headers:
       accept-ranges: bytes
-      age: '0'
+      age: '16182'
       cache-control: public, max-age=604800, s-maxage=604800
       content-encoding: gzip
       content-length: '887'
@@ -1853,8 +1853,8 @@ http_interactions:
       - HTTP/2.0 git.gammaspectra.live/git/go-away@v0.0.0-20250904213329-95ac08540b8c+dirty
       - 1.1 varnish (Varnish/7.1)
       x-backend: api
-      x-cache: miss_cached
-      x-varnish: '102826468'
+      x-cache: hit_cached
+      x-varnish: 132481142 102826469
     body:
       string: '{"usage":{"id":"LXNTM","name":"Acanthoscelides obtectus","authorship":"(Say,
         1831)","rank":"species","code":"zoological","status":"accepted","namesIndexId":683360,"sectorKey":2183,"classification":[{"id":"MDK","name":"Acanthoscelides","authorship":"Schilsky,
@@ -1878,7 +1878,7 @@ http_interactions:
         (Say, 1831)"},"sectorKey":2183,"type":"exact","original":{"name":"Acanthoscelides
         obtectus (Say, 1831)","status":"accepted","label":"Acanthoscelides obtectus
         (Say, 1831)","labelHtml":"Acanthoscelides obtectus (Say, 1831)"},"issues":{},"id":"LXNTM","match":true}'
-  recorded_at: 2026-12-21 11:13:36
+  recorded_at: 2026-12-21 15:43:18
 - request:
     method: GET
     uri: https://api.checklistbank.org/dataset/317037/match/nameusage?q=Bruchus+pisorum+%28Linnaeus%2C+1758%29&verbose=false
@@ -1886,7 +1886,7 @@ http_interactions:
     status: 200
     headers:
       accept-ranges: bytes
-      age: '0'
+      age: '16182'
       cache-control: public, max-age=604800, s-maxage=604800
       content-encoding: gzip
       content-length: '853'
@@ -1899,8 +1899,8 @@ http_interactions:
       - HTTP/2.0 git.gammaspectra.live/git/go-away@v0.0.0-20250904213329-95ac08540b8c+dirty
       - 1.1 varnish (Varnish/7.1)
       x-backend: api
-      x-cache: miss_cached
-      x-varnish: '100602049'
+      x-cache: hit_cached
+      x-varnish: 131968262 100602050
     body:
       string: '{"usage":{"id":"M8RTV","name":"Bruchus pisorum","authorship":"Linnaeus,
         1758","rank":"species","code":"zoological","status":"accepted","namesIndexId":2366161,"sectorKey":2183,"classification":[{"id":"62H4L","name":"Bruchus","authorship":"Linnaeus,
@@ -1923,7 +1923,7 @@ http_interactions:
         1758","parentId":"62H4L","labelHtml":"<i>Bruchus pisorum</i> Linnaeus, 1758"},"sectorKey":2183,"type":"variant","original":{"name":"Bruchus
         pisorum (Linnaeus, 1758)","status":"accepted","label":"Bruchus pisorum (Linnaeus,
         1758)","labelHtml":"Bruchus pisorum (Linnaeus, 1758)"},"issues":{},"id":"M8RTV","match":true}'
-  recorded_at: 2026-12-21 11:13:36
+  recorded_at: 2026-12-21 15:43:18
 - request:
     method: GET
     uri: https://api.checklistbank.org/dataset/317037/match/nameusage?q=Bruchus+rufimanus+Boheman%2C+1833&verbose=false
@@ -1931,7 +1931,7 @@ http_interactions:
     status: 200
     headers:
       accept-ranges: bytes
-      age: '0'
+      age: '16182'
       cache-control: public, max-age=604800, s-maxage=604800
       content-encoding: gzip
       content-length: '853'
@@ -1944,8 +1944,8 @@ http_interactions:
       - HTTP/2.0 git.gammaspectra.live/git/go-away@v0.0.0-20250904213329-95ac08540b8c+dirty
       - 1.1 varnish (Varnish/7.1)
       x-backend: api
-      x-cache: miss_cached
-      x-varnish: '91443070'
+      x-cache: hit_cached
+      x-varnish: 132254681 91443071
     body:
       string: '{"usage":{"id":"M8RZ9","name":"Bruchus rufimanus","authorship":"Boheman,
         1833","rank":"species","code":"zoological","status":"accepted","namesIndexId":2380523,"sectorKey":2256,"classification":[{"id":"62H4L","name":"Bruchus","authorship":"Linnaeus,
@@ -1968,7 +1968,7 @@ http_interactions:
         1833","parentId":"62H4L","labelHtml":"<i>Bruchus rufimanus</i> Boheman, 1833"},"sectorKey":2256,"type":"exact","original":{"name":"Bruchus
         rufimanus Boheman, 1833","status":"accepted","label":"Bruchus rufimanus Boheman,
         1833","labelHtml":"Bruchus rufimanus Boheman, 1833"},"issues":{},"id":"M8RZ9","match":true}'
-  recorded_at: 2026-12-21 11:13:36
+  recorded_at: 2026-12-21 15:43:18
 - request:
     method: GET
     uri: https://api.checklistbank.org/dataset/317037/match/nameusage?q=Buddleja+davidii&verbose=false
@@ -1976,7 +1976,7 @@ http_interactions:
     status: 200
     headers:
       accept-ranges: bytes
-      age: '4746'
+      age: '20928'
       cache-control: public, max-age=604800, s-maxage=604800
       content-encoding: gzip
       content-length: '718'
@@ -1990,7 +1990,7 @@ http_interactions:
       - 1.1 varnish (Varnish/7.1)
       x-backend: api
       x-cache: hit_cached
-      x-varnish: 100697029 75827213
+      x-varnish: 125855856 75827213
     body:
       string: '{"usage":{"id":"NN2L","name":"Buddleja davidii","authorship":"Franch.","rank":"species","code":"botanical","status":"accepted","namesIndexId":1293169,"sectorKey":66236,"classification":[{"id":"62H6F","name":"Buddleja","authorship":"L.","rank":"genus","code":"botanical","status":"accepted","namesIndexId":1290740,"sectorKey":66236,"label":"Buddleja
         L.","parentId":"KV3ND","labelHtml":"<i>Buddleja</i> L."},{"id":"KV3ND","name":"Buddlejeae","authorship":"Bartl.","rank":"tribe","code":"botanical","status":"accepted","namesIndexId":1301768,"sectorKey":66236,"label":"Buddlejeae
@@ -2006,7 +2006,7 @@ http_interactions:
         davidii</i> Franch."},"sectorKey":66236,"type":"variant","original":{"name":"Buddleja
         davidii","status":"accepted","label":"Buddleja davidii","labelHtml":"Buddleja
         davidii"},"issues":{},"id":"NN2L","match":true}'
-  recorded_at: 2026-12-21 11:13:36
+  recorded_at: 2026-12-21 15:43:18
 - request:
     method: GET
     uri: https://api.checklistbank.org/dataset/317037/match/nameusage?q=Callosobruchus+chinensis+%28Linnaeus%2C+1758%29&verbose=false
@@ -2014,7 +2014,7 @@ http_interactions:
     status: 200
     headers:
       accept-ranges: bytes
-      age: '0'
+      age: '16182'
       cache-control: public, max-age=604800, s-maxage=604800
       content-encoding: gzip
       content-length: '896'
@@ -2027,8 +2027,8 @@ http_interactions:
       - HTTP/2.0 git.gammaspectra.live/git/go-away@v0.0.0-20250904213329-95ac08540b8c+dirty
       - 1.1 varnish (Varnish/7.1)
       x-backend: api
-      x-cache: miss_cached
-      x-varnish: '88065040'
+      x-cache: hit_cached
+      x-varnish: 126643126 88065041
     body:
       string: '{"usage":{"id":"MDDLF","name":"Callosobruchus chinensis","authorship":"(Linnaeus,
         1758)","rank":"species","code":"zoological","status":"accepted","namesIndexId":1779310,"sectorKey":2183,"classification":[{"id":"3FQD","name":"Callosobruchus","authorship":"Pic,
@@ -2052,7 +2052,7 @@ http_interactions:
         (Linnaeus, 1758)"},"sectorKey":2183,"type":"exact","original":{"name":"Callosobruchus
         chinensis (Linnaeus, 1758)","status":"accepted","label":"Callosobruchus chinensis
         (Linnaeus, 1758)","labelHtml":"Callosobruchus chinensis (Linnaeus, 1758)"},"issues":{},"id":"MDDLF","match":true}'
-  recorded_at: 2026-12-21 11:13:37
+  recorded_at: 2026-12-21 15:43:19
 - request:
     method: GET
     uri: https://api.checklistbank.org/dataset/317037/match/nameusage?q=Castanea+sativa&verbose=false
@@ -2060,7 +2060,7 @@ http_interactions:
     status: 200
     headers:
       accept-ranges: bytes
-      age: '0'
+      age: '16182'
       cache-control: public, max-age=604800, s-maxage=604800
       content-encoding: gzip
       content-length: '705'
@@ -2073,8 +2073,8 @@ http_interactions:
       - HTTP/2.0 git.gammaspectra.live/git/go-away@v0.0.0-20250904213329-95ac08540b8c+dirty
       - 1.1 varnish (Varnish/7.1)
       x-backend: api
-      x-cache: miss_cached
-      x-varnish: '97955755'
+      x-cache: hit_cached
+      x-varnish: 132287440 97955756
     body:
       string: '{"usage":{"id":"5XCVW","name":"Castanea sativa","authorship":"Mill.","rank":"species","code":"botanical","status":"accepted","namesIndexId":3157016,"sectorKey":66228,"classification":[{"id":"8VVZQ","name":"Castanea","authorship":"Mill.","rank":"genus","code":"botanical","status":"accepted","namesIndexId":60633,"sectorKey":66228,"label":"Castanea
         Mill.","parentId":"V58RW","labelHtml":"<i>Castanea</i> Mill."},{"id":"V58RW","name":"Quercoideae","authorship":"Irvine","rank":"subfamily","code":"botanical","status":"accepted","namesIndexId":10526265,"sectorKey":66228,"label":"Quercoideae
@@ -2090,7 +2090,7 @@ http_interactions:
         sativa</i> Mill."},"sectorKey":66228,"type":"variant","original":{"name":"Castanea
         sativa","status":"accepted","label":"Castanea sativa","labelHtml":"Castanea
         sativa"},"issues":{},"id":"5XCVW","match":true}'
-  recorded_at: 2026-12-21 11:13:37
+  recorded_at: 2026-12-21 15:43:19
 - request:
     method: GET
     uri: https://api.checklistbank.org/dataset/317037/match/nameusage?q=Entoleuca+mammata+%28Wahlenb.%29+J.D.Rogers+%26+Y.M.Ju%2C+1996&verbose=false
@@ -2098,7 +2098,7 @@ http_interactions:
     status: 200
     headers:
       accept-ranges: bytes
-      age: '0'
+      age: '16182'
       cache-control: public, max-age=604800, s-maxage=604800
       content-encoding: gzip
       content-length: '650'
@@ -2111,8 +2111,8 @@ http_interactions:
       - HTTP/2.0 git.gammaspectra.live/git/go-away@v0.0.0-20250904213329-95ac08540b8c+dirty
       - 1.1 varnish (Varnish/7.1)
       x-backend: api
-      x-cache: miss_cached
-      x-varnish: '102105740'
+      x-cache: hit_cached
+      x-varnish: 132383944 102105741
     body:
       string: '{"usage":{"id":"39YX8","name":"Entoleuca mammata","authorship":"(Wahlenb.)
         J.D. Rogers & Y.M. Ju","rank":"species","code":"botanical","status":"accepted","namesIndexId":5165205,"sectorKey":663,"classification":[{"id":"4C5X","name":"Entoleuca","authorship":"Syd.","rank":"genus","code":"botanical","status":"accepted","namesIndexId":5165100,"sectorKey":663,"label":"Entoleuca
@@ -2128,7 +2128,7 @@ http_interactions:
         mammata (Wahlenb.) J.D.Rogers & Y.M.Ju, 1996","status":"accepted","label":"Entoleuca
         mammata (Wahlenb.) J.D.Rogers & Y.M.Ju, 1996","labelHtml":"Entoleuca mammata
         (Wahlenb.) J.D.Rogers &amp; Y.M.Ju, 1996"},"issues":{},"id":"39YX8","match":true}'
-  recorded_at: 2026-12-21 11:13:37
+  recorded_at: 2026-12-21 15:43:19
 - request:
     method: GET
     uri: https://api.checklistbank.org/dataset/317037/match/nameusage?q=Ficus+carica&verbose=false
@@ -2136,7 +2136,7 @@ http_interactions:
     status: 200
     headers:
       accept-ranges: bytes
-      age: '4740'
+      age: '20922'
       cache-control: public, max-age=604800, s-maxage=604800
       content-encoding: gzip
       content-length: '711'
@@ -2150,7 +2150,7 @@ http_interactions:
       - 1.1 varnish (Varnish/7.1)
       x-backend: api
       x-cache: hit_cached
-      x-varnish: 94902415 79201136
+      x-varnish: 124022704 79201136
     body:
       string: '{"usage":{"id":"6HVJJ","name":"Ficus carica","authorship":"L.","rank":"species","code":"botanical","status":"accepted","namesIndexId":5032527,"sectorKey":66253,"classification":[{"id":"4JYX","name":"Ficus","authorship":"L.","rank":"genus","code":"botanical","status":"accepted","namesIndexId":5023131,"sectorKey":66253,"label":"Ficus
         L.","parentId":"KV9V7","labelHtml":"<i>Ficus</i> L."},{"id":"KV9V7","name":"Ficeae","authorship":"Dumort.","rank":"tribe","code":"botanical","status":"accepted","namesIndexId":5010314,"sectorKey":66253,"label":"Ficeae
@@ -2166,7 +2166,7 @@ http_interactions:
         1925) Whittaker &amp; Margulis, 1978"}],"label":"Ficus carica L.","parentId":"4JYX","labelHtml":"<i>Ficus
         carica</i> L."},"sectorKey":66253,"type":"variant","original":{"name":"Ficus
         carica","status":"accepted","label":"Ficus carica","labelHtml":"Ficus carica"},"issues":{},"id":"6HVJJ","match":true}'
-  recorded_at: 2026-12-21 11:13:37
+  recorded_at: 2026-12-21 15:43:19
 - request:
     method: GET
     uri: https://api.checklistbank.org/dataset/317037/match/nameusage?q=Impatiens+balfourii&verbose=false
@@ -2174,7 +2174,7 @@ http_interactions:
     status: 200
     headers:
       accept-ranges: bytes
-      age: '4738'
+      age: '20920'
       cache-control: public, max-age=604800, s-maxage=604800
       content-encoding: gzip
       content-length: '694'
@@ -2188,7 +2188,7 @@ http_interactions:
       - 1.1 varnish (Varnish/7.1)
       x-backend: api
       x-cache: hit_cached
-      x-varnish: 89252073 59035316
+      x-varnish: 131090653 59035316
     body:
       string: '{"usage":{"id":"3PJFZ","name":"Impatiens balfourii","authorship":"Hook.fil.","rank":"species","code":"botanical","status":"accepted","namesIndexId":6608308,"sectorKey":66225,"classification":[{"id":"542F","name":"Impatiens","authorship":"L.","rank":"genus","code":"botanical","status":"accepted","namesIndexId":6605146,"sectorKey":66225,"label":"Impatiens
         L.","parentId":"72Q","labelHtml":"<i>Impatiens</i> L."},{"id":"72Q","name":"Balsaminaceae","authorship":"A.Rich.","rank":"family","code":"botanical","status":"accepted","namesIndexId":2699782,"sectorKey":66225,"label":"Balsaminaceae
@@ -2204,7 +2204,7 @@ http_interactions:
         balfourii</i> Hook.fil."},"sectorKey":66225,"type":"variant","original":{"name":"Impatiens
         balfourii","status":"accepted","label":"Impatiens balfourii","labelHtml":"Impatiens
         balfourii"},"issues":{},"id":"3PJFZ","match":true}'
-  recorded_at: 2026-12-21 11:13:37
+  recorded_at: 2026-12-21 15:43:19
 - request:
     method: GET
     uri: https://api.checklistbank.org/dataset/317037/match/nameusage?q=Leptinotarsa+decemlineata+%28Say%2C+1824%29&verbose=false
@@ -2212,7 +2212,7 @@ http_interactions:
     status: 200
     headers:
       accept-ranges: bytes
-      age: '0'
+      age: '16182'
       cache-control: public, max-age=604800, s-maxage=604800
       content-encoding: gzip
       content-length: '832'
@@ -2225,8 +2225,8 @@ http_interactions:
       - HTTP/2.0 git.gammaspectra.live/git/go-away@v0.0.0-20250904213329-95ac08540b8c+dirty
       - 1.1 varnish (Varnish/7.1)
       x-backend: api
-      x-cache: miss_cached
-      x-varnish: '96742278'
+      x-cache: hit_cached
+      x-varnish: 128574434 96742279
     body:
       string: '{"usage":{"id":"Q9SPH","name":"Leptinotarsa decemlineata","authorship":"(Say,
         1824)","rank":"species","code":"zoological","status":"accepted","namesIndexId":6964150,"sectorKey":2183,"classification":[{"id":"Q9SLX","name":"Leptinotarsa","authorship":"Chevrolat,
@@ -2248,7 +2248,7 @@ http_interactions:
         (Say, 1824)"},"sectorKey":2183,"type":"exact","original":{"name":"Leptinotarsa
         decemlineata (Say, 1824)","status":"accepted","label":"Leptinotarsa decemlineata
         (Say, 1824)","labelHtml":"Leptinotarsa decemlineata (Say, 1824)"},"issues":{},"id":"Q9SPH","match":true}'
-  recorded_at: 2026-12-21 11:13:38
+  recorded_at: 2026-12-21 15:43:20
 - request:
     method: GET
     uri: https://api.checklistbank.org/dataset/317037/match/nameusage?q=Leptoglossus+occidentalis&verbose=false
@@ -2256,7 +2256,7 @@ http_interactions:
     status: 200
     headers:
       accept-ranges: bytes
-      age: '0'
+      age: '16182'
       cache-control: public, max-age=604800, s-maxage=604800
       content-encoding: gzip
       content-length: '925'
@@ -2269,8 +2269,8 @@ http_interactions:
       - HTTP/2.0 git.gammaspectra.live/git/go-away@v0.0.0-20250904213329-95ac08540b8c+dirty
       - 1.1 varnish (Varnish/7.1)
       x-backend: api
-      x-cache: miss_cached
-      x-varnish: '94967100'
+      x-cache: hit_cached
+      x-varnish: 128597974 94967101
     body:
       string: '{"usage":{"id":"6PGH9","name":"Leptoglossus occidentalis","authorship":"Heidemann,
         1910","rank":"species","code":"zoological","status":"accepted","namesIndexId":7139074,"sectorKey":2095,"classification":[{"id":"8NQVN","name":"Leptoglossus","authorship":"Guérin-Méneville,
@@ -2299,7 +2299,7 @@ http_interactions:
         Heidemann, 1910"},"sectorKey":2095,"type":"variant","original":{"name":"Leptoglossus
         occidentalis","status":"accepted","label":"Leptoglossus occidentalis","labelHtml":"Leptoglossus
         occidentalis"},"issues":{},"id":"6PGH9","match":true}'
-  recorded_at: 2026-12-21 11:13:38
+  recorded_at: 2026-12-21 15:43:20
 - request:
     method: GET
     uri: https://api.checklistbank.org/dataset/317037/match/nameusage?q=Monochamus+sutor+%28Linn%C3%A9%2C+1758%29&verbose=false
@@ -2307,7 +2307,7 @@ http_interactions:
     status: 200
     headers:
       accept-ranges: bytes
-      age: '0'
+      age: '16182'
       cache-control: public, max-age=604800, s-maxage=604800
       content-encoding: gzip
       content-length: '849'
@@ -2320,8 +2320,8 @@ http_interactions:
       - HTTP/2.0 git.gammaspectra.live/git/go-away@v0.0.0-20250904213329-95ac08540b8c+dirty
       - 1.1 varnish (Varnish/7.1)
       x-backend: api
-      x-cache: miss_cached
-      x-varnish: '95917748'
+      x-cache: hit_cached
+      x-varnish: 131968331 95917749
     body:
       string: '{"usage":{"id":"44646","name":"Monochamus sutor","authorship":"(Linné,
         1758)","rank":"species","code":"zoological","status":"accepted","namesIndexId":8029855,"sectorKey":60408,"classification":[{"id":"BJ5VF","name":"Monochamus","authorship":"Dejean,
@@ -2338,7 +2338,7 @@ http_interactions:
         1758)","parentId":"BJ5VF","labelHtml":"<i>Monochamus sutor</i> (Linné, 1758)"},"type":"exact","original":{"name":"Monochamus
         sutor (Linné, 1758)","status":"accepted","label":"Monochamus sutor (Linné,
         1758)","labelHtml":"Monochamus sutor (Linné, 1758)"},"issues":{},"id":"44646","match":true}'
-  recorded_at: 2026-12-21 11:13:38
+  recorded_at: 2026-12-21 15:43:20
 - request:
     method: GET
     uri: https://api.checklistbank.org/dataset/317037/match/nameusage?q=Onobrychis+viciifolia&verbose=false
@@ -2346,7 +2346,7 @@ http_interactions:
     status: 200
     headers:
       accept-ranges: bytes
-      age: '4733'
+      age: '20915'
       cache-control: public, max-age=604800, s-maxage=604800
       content-encoding: gzip
       content-length: '674'
@@ -2360,7 +2360,7 @@ http_interactions:
       - 1.1 varnish (Varnish/7.1)
       x-backend: api
       x-cache: hit_cached
-      x-varnish: 102924743 69186683
+      x-varnish: 130826274 69186683
     body:
       string: '{"usage":{"id":"49L68","name":"Onobrychis viciifolia","authorship":"Scop.","rank":"species","code":"botanical","status":"accepted","namesIndexId":8145739,"sectorKey":66262,"classification":[{"id":"9CLHZ","name":"Onobrychis","authorship":"Mill.","rank":"genus","code":"botanical","status":"accepted","namesIndexId":8135309,"sectorKey":66262,"label":"Onobrychis
         Mill.","parentId":"623QT","labelHtml":"<i>Onobrychis</i> Mill."},{"id":"623QT","name":"Fabaceae","authorship":"Lindl.","rank":"family","code":"botanical","status":"accepted","namesIndexId":5554320,"sectorKey":66262,"label":"Fabaceae
@@ -2375,7 +2375,7 @@ http_interactions:
         viciifolia</i> Scop."},"sectorKey":66262,"type":"variant","original":{"name":"Onobrychis
         viciifolia","status":"accepted","label":"Onobrychis viciifolia","labelHtml":"Onobrychis
         viciifolia"},"issues":{},"id":"49L68","match":true}'
-  recorded_at: 2026-12-21 11:13:38
+  recorded_at: 2026-12-21 15:43:20
 - request:
     method: GET
     uri: https://api.checklistbank.org/dataset/317037/match/nameusage?q=Petroselinum+crispum&verbose=false
@@ -2383,7 +2383,7 @@ http_interactions:
     status: 200
     headers:
       accept-ranges: bytes
-      age: '0'
+      age: '16182'
       cache-control: public, max-age=604800, s-maxage=604800
       content-encoding: gzip
       content-length: '784'
@@ -2396,8 +2396,8 @@ http_interactions:
       - HTTP/2.0 git.gammaspectra.live/git/go-away@v0.0.0-20250904213329-95ac08540b8c+dirty
       - 1.1 varnish (Varnish/7.1)
       x-backend: api
-      x-cache: miss_cached
-      x-varnish: '100146563'
+      x-cache: hit_cached
+      x-varnish: 129877061 100146564
     body:
       string: '{"usage":{"id":"6V8D2","name":"Petroselinum crispum","authorship":"(Mill.)
         Fuss","rank":"species","code":"botanical","status":"accepted","namesIndexId":9537318,"sectorKey":66195,"classification":[{"id":"6M68","name":"Petroselinum","authorship":"Hill","rank":"genus","code":"botanical","status":"accepted","namesIndexId":9537266,"sectorKey":66195,"label":"Petroselinum
@@ -2418,7 +2418,7 @@ http_interactions:
         Fuss","parentId":"6M68","labelHtml":"<i>Petroselinum crispum</i> (Mill.) Fuss"},"type":"variant","original":{"name":"Petroselinum
         crispum","status":"accepted","label":"Petroselinum crispum","labelHtml":"Petroselinum
         crispum"},"issues":{},"id":"6V8D2","match":true}'
-  recorded_at: 2026-12-21 11:13:38
+  recorded_at: 2026-12-21 15:43:20
 - request:
     method: GET
     uri: https://api.checklistbank.org/dataset/317037/match/nameusage?q=Phalaris+arundinacea&verbose=false
@@ -2426,7 +2426,7 @@ http_interactions:
     status: 200
     headers:
       accept-ranges: bytes
-      age: '0'
+      age: '16182'
       cache-control: public, max-age=604800, s-maxage=604800
       content-encoding: gzip
       content-length: '656'
@@ -2439,8 +2439,8 @@ http_interactions:
       - HTTP/2.0 git.gammaspectra.live/git/go-away@v0.0.0-20250904213329-95ac08540b8c+dirty
       - 1.1 varnish (Varnish/7.1)
       x-backend: api
-      x-cache: miss_cached
-      x-varnish: '102367869'
+      x-cache: hit_cached
+      x-varnish: 131804522 102367870
     body:
       string: '{"usage":{"id":"4FRDZ","name":"Phalaris arundinacea","authorship":"L.","rank":"species","code":"botanical","status":"accepted","namesIndexId":8843397,"sectorKey":67347,"classification":[{"id":"8W2BB","name":"Phalaris","authorship":"L.","rank":"genus","code":"botanical","status":"accepted","namesIndexId":8842665,"sectorKey":67347,"label":"Phalaris
         L.","parentId":"627FW","labelHtml":"<i>Phalaris</i> L."},{"id":"627FW","name":"Poaceae","authorship":"Barnhart","rank":"family","code":"botanical","status":"accepted","namesIndexId":9053957,"sectorKey":67347,"label":"Poaceae
@@ -2455,7 +2455,7 @@ http_interactions:
         arundinacea</i> L."},"sectorKey":67347,"type":"variant","original":{"name":"Phalaris
         arundinacea","status":"accepted","label":"Phalaris arundinacea","labelHtml":"Phalaris
         arundinacea"},"issues":{},"id":"4FRDZ","match":true}'
-  recorded_at: 2026-12-21 11:13:39
+  recorded_at: 2026-12-21 15:43:21
 - request:
     method: GET
     uri: https://api.checklistbank.org/dataset/317037/match/nameusage?q=Phasianus+colchicus&verbose=false
@@ -2463,7 +2463,7 @@ http_interactions:
     status: 200
     headers:
       accept-ranges: bytes
-      age: '4731'
+      age: '20914'
       cache-control: public, max-age=604800, s-maxage=604800
       content-encoding: gzip
       content-length: '750'
@@ -2477,7 +2477,7 @@ http_interactions:
       - 1.1 varnish (Varnish/7.1)
       x-backend: api
       x-cache: hit_cached
-      x-varnish: 101091539 77398970
+      x-varnish: 128574497 77398970
     body:
       string: '{"usage":{"id":"4FWMN","name":"Phasianus colchicus","authorship":"Linnaeus,
         1758","rank":"species","code":"zoological","status":"accepted","namesIndexId":9040956,"sectorKey":1507,"classification":[{"id":"6MY8","name":"Phasianus","authorship":"Linnaeus,
@@ -2491,7 +2491,7 @@ http_interactions:
         1758","parentId":"6MY8","labelHtml":"<i>Phasianus colchicus</i> Linnaeus,
         1758"},"sectorKey":1507,"type":"variant","original":{"name":"Phasianus colchicus","status":"accepted","label":"Phasianus
         colchicus","labelHtml":"Phasianus colchicus"},"issues":{},"id":"4FWMN","match":true}'
-  recorded_at: 2026-12-21 11:13:39
+  recorded_at: 2026-12-21 15:43:21
 - request:
     method: GET
     uri: https://api.checklistbank.org/dataset/317037/match/nameusage?q=Pinus+halepensis&verbose=false
@@ -2499,7 +2499,7 @@ http_interactions:
     status: 200
     headers:
       accept-ranges: bytes
-      age: '0'
+      age: '16182'
       cache-control: public, max-age=604800, s-maxage=604800
       content-encoding: gzip
       content-length: '740'
@@ -2512,8 +2512,8 @@ http_interactions:
       - HTTP/2.0 git.gammaspectra.live/git/go-away@v0.0.0-20250904213329-95ac08540b8c+dirty
       - 1.1 varnish (Varnish/7.1)
       x-backend: api
-      x-cache: miss_cached
-      x-varnish: '87835702'
+      x-cache: hit_cached
+      x-varnish: 132287521 87835703
     body:
       string: '{"usage":{"id":"4J27Y","name":"Pinus halepensis","authorship":"Mill.","rank":"species","code":"botanical","status":"accepted","namesIndexId":9326202,"sectorKey":2156,"classification":[{"id":"C84WJ","name":"Pinus","authorship":"L.","rank":"genus","code":"botanical","status":"accepted","namesIndexId":9317021,"sectorKey":2156,"label":"Pinus
         L.","parentId":"C7ZVG","labelHtml":"<i>Pinus</i> L."},{"id":"C7ZVG","name":"Pinaceae","authorship":"Spreng.
@@ -2532,7 +2532,7 @@ http_interactions:
         1925) Whittaker &amp; Margulis, 1978"}],"label":"Pinus halepensis Mill.","parentId":"C84WJ","labelHtml":"<i>Pinus
         halepensis</i> Mill."},"type":"variant","original":{"name":"Pinus halepensis","status":"accepted","label":"Pinus
         halepensis","labelHtml":"Pinus halepensis"},"issues":{},"id":"4J27Y","match":true}'
-  recorded_at: 2026-12-21 11:13:39
+  recorded_at: 2026-12-21 15:43:21
 - request:
     method: GET
     uri: https://api.checklistbank.org/dataset/317037/match/nameusage?q=Senecio+inaequidens&verbose=false
@@ -2540,7 +2540,7 @@ http_interactions:
     status: 200
     headers:
       accept-ranges: bytes
-      age: '0'
+      age: '16182'
       cache-control: public, max-age=604800, s-maxage=604800
       content-encoding: gzip
       content-length: '779'
@@ -2553,8 +2553,8 @@ http_interactions:
       - HTTP/2.0 git.gammaspectra.live/git/go-away@v0.0.0-20250904213329-95ac08540b8c+dirty
       - 1.1 varnish (Varnish/7.1)
       x-backend: api
-      x-cache: miss_cached
-      x-varnish: '102138634'
+      x-cache: hit_cached
+      x-varnish: 132481185 102138635
     body:
       string: '{"usage":{"id":"6YGST","name":"Senecio inaequidens","authorship":"DC.","rank":"species","code":"botanical","status":"accepted","namesIndexId":11606597,"sectorKey":66203,"classification":[{"id":"7FJL","name":"Senecio","authorship":"L.","rank":"genus","code":"botanical","status":"accepted","namesIndexId":11553509,"sectorKey":66203,"label":"Senecio
         L.","parentId":"KVYV2","labelHtml":"<i>Senecio</i> L."},{"id":"KVYV2","name":"Senecioniinae","authorship":"Dumort.","rank":"subtribe","code":"botanical","status":"accepted","namesIndexId":11676808,"sectorKey":66203,"label":"Senecioniinae
@@ -2573,7 +2573,7 @@ http_interactions:
         inaequidens</i> DC."},"sectorKey":66203,"type":"variant","original":{"name":"Senecio
         inaequidens","status":"accepted","label":"Senecio inaequidens","labelHtml":"Senecio
         inaequidens"},"issues":{},"id":"6YGST","match":true}'
-  recorded_at: 2026-12-21 11:13:39
+  recorded_at: 2026-12-21 15:43:21
 - request:
     method: GET
     uri: https://api.checklistbank.org/dataset/317037/match/nameusage?q=Senecio+jacobaea&verbose=false
@@ -2581,7 +2581,7 @@ http_interactions:
     status: 200
     headers:
       accept-ranges: bytes
-      age: '0'
+      age: '16182'
       cache-control: public, max-age=604800, s-maxage=604800
       content-encoding: gzip
       content-length: '736'
@@ -2594,8 +2594,8 @@ http_interactions:
       - HTTP/2.0 git.gammaspectra.live/git/go-away@v0.0.0-20250904213329-95ac08540b8c+dirty
       - 1.1 varnish (Varnish/7.1)
       x-backend: api
-      x-cache: miss_cached
-      x-varnish: '97955867'
+      x-cache: hit_cached
+      x-varnish: 131668750 97955868
     body:
       string: '{"usage":{"id":"7FJL","name":"Senecio","authorship":"L.","rank":"genus","code":"botanical","status":"accepted","namesIndexId":11553509,"sectorKey":66203,"classification":[{"id":"KVYV2","name":"Senecioniinae","authorship":"Dumort.","rank":"subtribe","code":"botanical","status":"accepted","namesIndexId":11676808,"sectorKey":66203,"label":"Senecioniinae
         Dumort.","parentId":"KVS96","labelHtml":"Senecioniinae Dumort."},{"id":"KVS96","name":"Senecioneae","authorship":"Cass.","rank":"tribe","code":"botanical","status":"accepted","namesIndexId":11676654,"sectorKey":66203,"label":"Senecioneae
@@ -2612,7 +2612,7 @@ http_interactions:
         1925) Whittaker &amp; Margulis, 1978"}],"label":"Senecio L.","parentId":"KVYV2","labelHtml":"<i>Senecio</i>
         L."},"sectorKey":66203,"type":"higherrank","original":{"name":"Senecio jacobaea","status":"accepted","label":"Senecio
         jacobaea","labelHtml":"Senecio jacobaea"},"issues":{},"id":"7FJL","match":true}'
-  recorded_at: 2026-12-21 11:13:39
+  recorded_at: 2026-12-21 15:43:21
 - request:
     method: GET
     uri: https://api.checklistbank.org/dataset/317037/match/nameusage?q=Solanum+lycopersicum&verbose=false
@@ -2620,7 +2620,7 @@ http_interactions:
     status: 200
     headers:
       accept-ranges: bytes
-      age: '4728'
+      age: '20910'
       cache-control: public, max-age=604800, s-maxage=604800
       content-encoding: gzip
       content-length: '752'
@@ -2634,7 +2634,7 @@ http_interactions:
       - 1.1 varnish (Varnish/7.1)
       x-backend: api
       x-cache: hit_cached
-      x-varnish: 99690933 62404055
+      x-varnish: 131867334 62404055
     body:
       string: '{"usage":{"id":"4Y369","name":"Solanum lycopersicum","authorship":"L.","rank":"species","code":"botanical","status":"accepted","namesIndexId":11381326,"sectorKey":66257,"classification":[{"id":"63SD9","name":"Solanum","authorship":"L.","rank":"genus","code":"botanical","status":"accepted","namesIndexId":11320997,"sectorKey":66257,"label":"Solanum
         L.","parentId":"KVSD2","labelHtml":"<i>Solanum</i> L."},{"id":"KVSD2","name":"Solaneae","authorship":"Dumort.","rank":"tribe","code":"botanical","status":"accepted","namesIndexId":11311772,"sectorKey":66257,"label":"Solaneae
@@ -2652,7 +2652,7 @@ http_interactions:
         1925) Whittaker &amp; Margulis, 1978"}],"label":"Solanum lycopersicum L.","parentId":"63SD9","labelHtml":"<i>Solanum
         lycopersicum</i> L."},"type":"variant","original":{"name":"Solanum lycopersicum","status":"accepted","label":"Solanum
         lycopersicum","labelHtml":"Solanum lycopersicum"},"issues":{},"id":"4Y369","match":true}'
-  recorded_at: 2026-12-21 11:13:40
+  recorded_at: 2026-12-21 15:43:22
 - request:
     method: GET
     uri: https://api.checklistbank.org/dataset/317037/match/nameusage?q=Trachyopella+straminea+Rohacek+%26+Marshall%2C+1985&verbose=false
@@ -2660,7 +2660,7 @@ http_interactions:
     status: 200
     headers:
       accept-ranges: bytes
-      age: '0'
+      age: '16182'
       cache-control: public, max-age=604800, s-maxage=604800
       content-encoding: gzip
       content-length: '753'
@@ -2673,8 +2673,8 @@ http_interactions:
       - HTTP/2.0 git.gammaspectra.live/git/go-away@v0.0.0-20250904213329-95ac08540b8c+dirty
       - 1.1 varnish (Varnish/7.1)
       x-backend: api
-      x-cache: miss_cached
-      x-varnish: '101189970'
+      x-cache: hit_cached
+      x-varnish: 131026389 101189971
     body:
       string: '{"usage":{"id":"8FGWY","name":"Trachyopella (Trachyopella) straminea","authorship":"Roháček
         & Marshall, 1985","rank":"species","code":"zoological","status":"accepted","namesIndexId":13053052,"sectorKey":1386,"classification":[{"id":"BY4TN","name":"Trachyopella
@@ -2693,7 +2693,7 @@ http_interactions:
         straminea Rohacek & Marshall, 1985","status":"accepted","label":"Trachyopella
         straminea Rohacek & Marshall, 1985","labelHtml":"Trachyopella straminea Rohacek
         &amp; Marshall, 1985"},"issues":{},"id":"8FGWY","match":true}'
-  recorded_at: 2026-12-21 11:13:40
+  recorded_at: 2026-12-21 15:43:22
 - request:
     method: GET
     uri: https://api.checklistbank.org/dataset/317037/match/nameusage?q=Xerolenta+obvia&verbose=false
@@ -2701,7 +2701,7 @@ http_interactions:
     status: 200
     headers:
       accept-ranges: bytes
-      age: '0'
+      age: '16182'
       cache-control: public, max-age=604800, s-maxage=604800
       content-encoding: gzip
       content-length: '959'
@@ -2714,8 +2714,8 @@ http_interactions:
       - HTTP/2.0 git.gammaspectra.live/git/go-away@v0.0.0-20250904213329-95ac08540b8c+dirty
       - 1.1 varnish (Varnish/7.1)
       x-backend: api
-      x-cache: miss_cached
-      x-varnish: '82965216'
+      x-cache: hit_cached
+      x-varnish: 132319932 82965217
     body:
       string: '{"usage":{"id":"5CCZ9","name":"Xerolenta obvia","authorship":"(Menke,
         1828)","rank":"species","code":"zoological","status":"accepted","namesIndexId":14168056,"sectorKey":1302,"classification":[{"id":"7PL6B","name":"Xerolenta","authorship":"Monterosato,
@@ -2743,7 +2743,7 @@ http_interactions:
         obvia</i> (Menke, 1828)"},"sectorKey":1302,"type":"variant","original":{"name":"Xerolenta
         obvia","status":"accepted","label":"Xerolenta obvia","labelHtml":"Xerolenta
         obvia"},"issues":{},"id":"5CCZ9","match":true}'
-  recorded_at: 2026-12-21 11:13:40
+  recorded_at: 2026-12-21 15:43:22
 - request:
     method: GET
     uri: https://api.checklistbank.org/dataset/317037/match/nameusage?q=Euophryum+confine+%28Broun%2C+1880%29&verbose=false
@@ -2751,7 +2751,7 @@ http_interactions:
     status: 200
     headers:
       accept-ranges: bytes
-      age: '0'
+      age: '16182'
       cache-control: public, max-age=604800, s-maxage=604800
       content-encoding: gzip
       content-length: '857'
@@ -2764,8 +2764,8 @@ http_interactions:
       - HTTP/2.0 git.gammaspectra.live/git/go-away@v0.0.0-20250904213329-95ac08540b8c+dirty
       - 1.1 varnish (Varnish/7.1)
       x-backend: api
-      x-cache: miss_cached
-      x-varnish: '94281593'
+      x-cache: hit_cached
+      x-varnish: 131026397 94281594
     body:
       string: '{"usage":{"id":"NQGGB","name":"Euophryum confine","authorship":"(Broun,
         1881)","rank":"species","code":"zoological","status":"synonym","namesIndexId":5069186,"sectorKey":2225,"classification":[{"id":"76P4H","name":"Pentarthrum
@@ -2787,7 +2787,7 @@ http_interactions:
         1881)","parentId":"76P4H","labelHtml":"<i>Euophryum confine</i> (Broun, 1881)"},"sectorKey":2225,"type":"variant","original":{"name":"Euophryum
         confine (Broun, 1880)","status":"accepted","label":"Euophryum confine (Broun,
         1880)","labelHtml":"Euophryum confine (Broun, 1880)"},"issues":{},"id":"NQGGB","match":true}'
-  recorded_at: 2026-12-21 11:13:40
+  recorded_at: 2026-12-21 15:43:22
 - request:
     method: GET
     uri: https://api.checklistbank.org/dataset/317037/match/nameusage?q=Pseudoperonospora+humuli&verbose=false
@@ -2795,7 +2795,7 @@ http_interactions:
     status: 200
     headers:
       accept-ranges: bytes
-      age: '0'
+      age: '16182'
       cache-control: public, max-age=604800, s-maxage=604800
       content-encoding: gzip
       content-length: '781'
@@ -2808,8 +2808,8 @@ http_interactions:
       - HTTP/2.0 git.gammaspectra.live/git/go-away@v0.0.0-20250904213329-95ac08540b8c+dirty
       - 1.1 varnish (Varnish/7.1)
       x-backend: api
-      x-cache: miss_cached
-      x-varnish: '102367919'
+      x-cache: hit_cached
+      x-varnish: 131668770 102367920
     body:
       string: '{"usage":{"id":"4P6HS","name":"Pseudoperonospora humuli","authorship":"(Miyabe
         & Takah.) G.W. Wilson","rank":"species","code":"botanical","status":"synonym","namesIndexId":9269888,"sectorKey":670,"classification":[{"id":"4P6HN","name":"Pseudoperonospora
@@ -2830,7 +2830,7 @@ http_interactions:
         humuli</i> (Miyabe &amp; Takah.) G.W. Wilson"},"type":"variant","original":{"name":"Pseudoperonospora
         humuli","status":"accepted","label":"Pseudoperonospora humuli","labelHtml":"Pseudoperonospora
         humuli"},"issues":{},"id":"4P6HS","match":true}'
-  recorded_at: 2026-12-21 11:13:40
+  recorded_at: 2026-12-21 15:43:22
 - request:
     method: GET
     uri: https://api.checklistbank.org/dataset/317037/match/nameusage?q=Sarothamnus+scoparius&verbose=false
@@ -2838,7 +2838,7 @@ http_interactions:
     status: 200
     headers:
       accept-ranges: bytes
-      age: '0'
+      age: '16182'
       cache-control: public, max-age=604800, s-maxage=604800
       content-encoding: gzip
       content-length: '739'
@@ -2851,8 +2851,8 @@ http_interactions:
       - HTTP/2.0 git.gammaspectra.live/git/go-away@v0.0.0-20250904213329-95ac08540b8c+dirty
       - 1.1 varnish (Varnish/7.1)
       x-backend: api
-      x-cache: miss_cached
-      x-varnish: '99722236'
+      x-cache: hit_cached
+      x-varnish: 128843658 99722237
     body:
       string: '{"usage":{"id":"VJT32","name":"Sarothamnus scoparius","authorship":"(L.)
         Wimm. ex W.D.J.Koch","rank":"species","code":"botanical","status":"synonym","namesIndexId":11419382,"sectorKey":66262,"classification":[{"id":"33S3C","name":"Cytisus
@@ -2872,7 +2872,7 @@ http_interactions:
         (L.) Wimm. ex W.D.J.Koch"},"sectorKey":66262,"type":"variant","original":{"name":"Sarothamnus
         scoparius","status":"accepted","label":"Sarothamnus scoparius","labelHtml":"Sarothamnus
         scoparius"},"issues":{},"id":"VJT32","match":true}'
-  recorded_at: 2026-12-21 11:13:41
+  recorded_at: 2026-12-21 15:43:23
 - request:
     method: GET
     uri: https://api.checklistbank.org/dataset/317037/match/nameusage?q=Eragrostis+mexicana+subsp.+virescens&verbose=false
@@ -2880,7 +2880,7 @@ http_interactions:
     status: 200
     headers:
       accept-ranges: bytes
-      age: '0'
+      age: '16182'
       cache-control: public, max-age=604800, s-maxage=604800
       content-encoding: gzip
       content-length: '763'
@@ -2893,8 +2893,8 @@ http_interactions:
       - HTTP/2.0 git.gammaspectra.live/git/go-away@v0.0.0-20250904213329-95ac08540b8c+dirty
       - 1.1 varnish (Varnish/7.1)
       x-backend: api
-      x-cache: miss_cached
-      x-varnish: '100504165'
+      x-cache: hit_cached
+      x-varnish: 127067880 100504166
     body:
       string: '{"usage":{"id":"5H5JC","name":"Eragrostis mexicana subsp. virescens","authorship":"(J.Presl)
         S.D.Koch & Sánchez Vega","rank":"subspecies","code":"botanical","status":"synonym","namesIndexId":5162414,"sectorKey":67347,"classification":[{"id":"6FZFL","name":"Eragrostis
@@ -2914,5 +2914,5 @@ http_interactions:
         mexicana</i> subsp. <i>virescens</i> (J.Presl) S.D.Koch &amp; Sánchez Vega"},"sectorKey":67347,"type":"variant","original":{"name":"Eragrostis
         mexicana subsp. virescens","status":"accepted","label":"Eragrostis mexicana
         subsp. virescens","labelHtml":"Eragrostis mexicana subsp. virescens"},"issues":{},"id":"5H5JC","match":true}'
-  recorded_at: 2026-12-21 11:13:41
+  recorded_at: 2026-12-21 15:43:23
 recorded_with: VCR-vcr/2.1.0
