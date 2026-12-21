@@ -1,4 +1,4 @@
 taxonID,usage_id,scientificName,action,acceptedKey,acceptedName
-alien-fishes-checklist:taxon:784e69c81f091e0340879bd90055e3a3,TJMMC,"Terapon jarbua (Fabricius, 1775)",merged_with_accepted,TJMMC,"Terapon jarbua Golani and Appelbaum-Golani, 2010"
-alien-fishes-checklist:taxon:a9f9dc7d2201fce0ecb7bb2d777d6246,43NK6,"Misgurnus bipartitus (Sauvage & Dabry de Thiersant, 1874)",merged_with_accepted,43NK6,"Misgurnus bipartitus (Sauvage & Dabry de Thiersant, 1874)"
-alien-fishes-checklist:taxon:a9f9dc7d2201fce0ecb7bb2d777d6246,43NK6,"Misgurnus bipartitus (Sauvage & Dabry de Thiersant, 1874)",merged_with_accepted,43NK6,"Misgurnus bipartitus (Sauvage & Dabry de Thiersant, 1874)"
+alien-fishes-checklist:taxon:784e69c81f091e0340879bd90055e3a3,TJMMC,"Terapon jarbua (Fabricius, 1775)",merged_with_accepted,4WX32,"Serranus hepatus (Linnaeus, 1758)"
+alien-fishes-checklist:taxon:a9f9dc7d2201fce0ecb7bb2d777d6246,43NK6,"Misgurnus bipartitus (Sauvage & Dabry de Thiersant, 1874)",merged_with_accepted,43NKK,"Misgurnus mohoity (Dybowski, 1869)"
+alien-fishes-checklist:taxon:a9f9dc7d2201fce0ecb7bb2d777d6246,43NK6,"Misgurnus bipartitus (Sauvage & Dabry de Thiersant, 1874)",merged_with_accepted,43NKK,"Misgurnus mohoity (Dybowski, 1869)"

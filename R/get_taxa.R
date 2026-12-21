@@ -44,7 +44,7 @@ get_taxa <- function(datasetKey) {
     dplyr::rename(
       taxonID = "id",
       verbatim_name = "label"
-      ) |>
+    ) |>
     dplyr::select("taxonID", "verbatim_name")
 
   # Match `verbatim_name` with COL to retrieve `taxonomicStatus`,
@@ -52,55 +52,46 @@ get_taxa <- function(datasetKey) {
   labels <- dplyr::pull(taxa, "verbatim_name") |>
     unique() |>
     purrr::discard(is.na)
+
   match_backbone <-
     rcol::col_match_checklist(labels) |>
-    mutate_when_missing("acceptedKey" = NA_character_) |>
-    mutate_when_missing("accepted" = NA_character_) |>
-    dplyr::rename(
-      scientificName = "label",
-      taxonomicStatus = "status",
-      taxonRank = "rank",
-    ) |>
     dplyr::mutate(
-      acceptedKey = dplyr::coalesce(.data$acceptedKey, .data$usage_id),
-      accepted = dplyr::coalesce(.data$accepted, .data$scientificName)
+      # First node in classification = accepted taxon when status is a synonym
+      node_accepted = purrr::map(
+        classification, \(x) if (length(x) > 0) x[[1]] else NULL
+      ),
+      taxonomicStatus = .data$status,
+      acceptedKey = dplyr::if_else(
+        grepl("synonym", .data$taxonomicStatus),
+        purrr::map_chr(node_accepted, \(x) x$id %||% NA_character_),
+        usage_id
+      ),
+      acceptedName = dplyr::if_else(
+        grepl("synonym", .data$taxonomicStatus),
+        purrr::map_chr(node_accepted, \(x) x$label %||% NA_character_),
+        label
+      ),
+      acceptedTaxonRank = dplyr::if_else(
+        grepl("synonym", .data$taxonomicStatus),
+        purrr::map_chr(node_accepted, \(x) x$rank %||% NA_character_),
+        rank
+      )
     ) |>
     dplyr::select(dplyr::any_of(c(
-      "verbatim_name", "usage_id", "taxonomicStatus", "taxonRank",
-      "acceptedKey", "accepted"
+      "verbatim_name", "usage_id", "taxonomicStatus", "acceptedKey",
+      "acceptedName", "acceptedTaxonRank"
     )))
-  taxa <- taxa |>
+
+  taxa |>
     dplyr::left_join(
       match_backbone,
       by = dplyr::join_by("verbatim_name")
-    )
-
-  # Match `acceptedKey` with COL to retrieve `accepted_taxonRank`
-  accepted_keys <- dplyr::pull(taxa, "acceptedKey") |> unique()
-  accepted_data <-
-    accepted_keys |>
-    purrr::discard(is.na) |>
-    purrr::map(~ rcol::col_usage(id = .x)) |>
-    purrr::list_rbind() |>
-    dplyr::select("id", "rank") |>
-    dplyr::rename(
-      acceptedKey = "id",
-      accepted_taxonRank = "rank"
-    )
-
-  taxa |>
-    dplyr::left_join(accepted_data, by = c("acceptedKey")) |>
-    dplyr::rename(
-      acceptedName = "accepted",
-      "scientificName" = "verbatim_name"
-      ) |>
-    dplyr::mutate(
-      acceptedTaxonRank = dplyr::coalesce(.data$accepted_taxonRank, .data$taxonRank)
     ) |>
+    dplyr::rename(scientificName = "verbatim_name") |>
     dplyr::select(
       "usage_id", "taxonID", "scientificName", "taxonomicStatus",
       "acceptedKey", "acceptedName", "acceptedTaxonRank"
-      ) |>
+    ) |>
     dplyr::arrange(.data$taxonID) |>
     dplyr::as_tibble()
 }
