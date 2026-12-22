@@ -58,23 +58,23 @@ get_taxa <- function(datasetKey) {
     dplyr::mutate(
       # First node in classification = accepted taxon when status is a synonym
       node_accepted = purrr::map(
-        classification, \(x) if (length(x) > 0) x[[1]] else NULL
+        .data$classification, \(x) if (length(x) > 0) x[[1]] else NULL
       ),
       taxonomicStatus = .data$status,
       acceptedKey = dplyr::if_else(
         grepl("synonym", .data$taxonomicStatus),
-        purrr::map_chr(node_accepted, \(x) x$id %||% NA_character_),
-        usage_id
+        purrr::map_chr(.data$node_accepted, \(x) x$id %||% NA_character_),
+        .data$usage_id
       ),
       acceptedName = dplyr::if_else(
         grepl("synonym", .data$taxonomicStatus),
-        purrr::map_chr(node_accepted, \(x) x$label %||% NA_character_),
-        label
+        purrr::map_chr(.data$node_accepted, \(x) x$label %||% NA_character_),
+        .data$label
       ),
       acceptedTaxonRank = dplyr::if_else(
         grepl("synonym", .data$taxonomicStatus),
-        purrr::map_chr(node_accepted, \(x) x$rank %||% NA_character_),
-        rank
+        purrr::map_chr(.data$node_accepted, \(x) x$rank %||% NA_character_),
+        .data$rank
       )
     ) |>
     dplyr::select(dplyr::any_of(c(
