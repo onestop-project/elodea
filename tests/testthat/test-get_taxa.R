@@ -1,5 +1,6 @@
 test_that("get_taxa() returns correct taxa data frame", {
   skip_if_offline()
+  vcr::local_vcr_configure_log()
   vcr::local_cassette("taxa_andorra")
 
   taxa_andorra <- get_taxa(29121)
@@ -31,6 +32,7 @@ test_that("get_taxa() returns correct taxa data frame", {
 
 test_that("get_taxa() filters on origin", {
   skip_if_offline()
+  vcr::local_vcr_configure_log()
   vcr::local_cassette("name_usage_andorra")
 
   datasetKey <- 29121
@@ -43,6 +45,7 @@ test_that("get_taxa() filters on origin", {
 
 test_that("get_taxa() retrieves the correct accepted info", {
   skip_if_offline()
+  vcr::local_vcr_configure_log()
   vcr::local_cassette("taxa_albania")
 
   datasetKey <- 24478
