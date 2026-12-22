@@ -18,17 +18,17 @@ BugReports: https://github.com/onestop-project/elodea/issues
 Imports: 
     cli,
     dplyr (>= 1.2.0),
-    httr,
-    jsonlite,
     progressr,
     purrr,
-    rgbif,
+    rcol,
     rlang
 Suggests: 
     readr,
     testthat (>= 3.0.0),
     vcr,
     withr
+Remotes: 
+    CatalogueOfLife/rcol
 Config/testthat/edition: 3
 Depends: 
     R (>= 4.1.0)

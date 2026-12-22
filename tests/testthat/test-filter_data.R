@@ -1,10 +1,10 @@
 test_that("filter_data() returns error on invalid `establishmentMeans`", {
   skip_if_offline()
-  vcr::local_cassette("filter_finland")
+  vcr::local_cassette("filter_fishes")
 
-  datasetKey_finland <- "b79c5ba3-d447-4a73-bcbf-557f3241eeb2"
-  taxa <- get_taxa(datasetKey_finland)
-  distributions <- get_distributions(datasetKey_finland, taxa)
+  datasetKey_fishes <- 30842
+  taxa <- get_taxa(datasetKey_fishes)
+  distributions <- get_distributions(datasetKey_fishes, taxa)
 
   expect_error(
     filter_data(
@@ -30,11 +30,11 @@ test_that("filter_data() returns error on invalid `establishmentMeans`", {
 
 test_that("filter_data() filters on establishmentMeans", {
   skip_if_offline()
-  vcr::local_cassette("filter_finland")
+  vcr::local_cassette("filter_fishes")
 
-  datasetKey_finland <- "b79c5ba3-d447-4a73-bcbf-557f3241eeb2"
-  taxa <- get_taxa(datasetKey_finland)
-  distributions <- get_distributions(datasetKey_finland, taxa)
+  datasetKey_fishes <- 30842
+  taxa <- get_taxa(datasetKey_fishes)
+  distributions <- get_distributions(datasetKey_fishes, taxa)
 
   expect_no_error(filter_data(taxa, distributions))
   expect_no_error(
@@ -49,11 +49,11 @@ test_that("filter_data() filters on establishmentMeans", {
 
 test_that("filter_data() returns the expected files for an existing checklist", {
   skip_if_offline()
-  vcr::local_cassette("filter_finland")
+  vcr::local_cassette("filter_fishes")
 
-  datasetKey_finland <- "b79c5ba3-d447-4a73-bcbf-557f3241eeb2"
-  taxa <- get_taxa(datasetKey_finland)
-  distributions <- get_distributions(datasetKey_finland, taxa)
+  datasetKey_fishes <- 30842
+  taxa <- get_taxa(datasetKey_fishes)
+  distributions <- get_distributions(datasetKey_fishes, taxa)
   output <- filter_data(taxa, distributions)
 
   # The returned output is of type list
@@ -67,21 +67,18 @@ test_that("filter_data() returns the expected files for an existing checklist", 
 
   # Check that taxa has the expected columns
   taxa_expected_columns <- c(
-    "taxonKey",
-    "nubKey",
     "taxonID",
+    "taxonKey",
     "scientificName",
-    "kingdom",
     "taxonRank"
   )
   expect_equal(names(output$taxa), taxa_expected_columns)
 
   # Check that distributions has the expected columns
   distributions_expected_columns <- c(
+    "taxonID",
     "taxonKey",
-    "nubKey",
     "countryCode",
-    "occurrenceStatus",
     "establishmentMeans",
     "degreeOfEstablishment",
     "pathway",
@@ -93,7 +90,7 @@ test_that("filter_data() returns the expected files for an existing checklist", 
   # Check that notes has the expected columns
   notes_expected_columns <- c(
     "taxonID",
-    "taxonKey",
+    "usage_id",
     "scientificName",
     "action",
     "acceptedKey",
@@ -102,7 +99,7 @@ test_that("filter_data() returns the expected files for an existing checklist", 
   expect_equal(names(output$notes), notes_expected_columns)
 
   # Write output for snapshot
-  directory <- withr::local_tempdir(pattern = "finland")
+  directory <- withr::local_tempdir(pattern = "fishes")
   taxa_path <- file.path(directory, "taxa.csv")
   distributions_path <- file.path(directory, "distributions.csv")
   notes_path <- file.path(directory, "notes.csv")
@@ -116,264 +113,11 @@ test_that("filter_data() returns the expected files for an existing checklist", 
   expect_snapshot_file(notes_path)
 })
 
-test_that("filter_data() returns the expected output for a dummy checklist", {
-  taxa <-
-    # 1. All good
-    data.frame(
-      taxonKey = 148674360,
-      nubKey = 1047536,
-      taxonID = "all_good",
-      scientificName = "Leptinotarsa decemlineata (Say, 1824)",
-      taxonomicStatus = "ACCEPTED",
-      acceptedKey = 1047536,
-      acceptedName = "Leptinotarsa decemlineata (Say, 1824)",
-      acceptedKingdom = "Animalia",
-      acceptedTaxonRank= "species"
-    ) |>
-    # 2. `scientificName` need to be replaced with correct backbone name
-    dplyr::add_row(
-      taxonKey = 148674355,
-      nubKey = 8411684,
-      taxonID = "scientificname_different_from_backbone",
-      scientificName = "Monochamus sutor (LinnÃ©, 1758)",
-      taxonomicStatus = "ACCEPTED",
-      acceptedKey = 8411684,
-      acceptedName = "Monochamus sutor (Linnaeus, 1758)",
-      acceptedKingdom = "Animalia",
-      acceptedTaxonRank= "species"
-    ) |>
-    # 3. `key`s and `scientificName` need to be replaced with accepted values
-    dplyr::add_row(
-      taxonKey = 148674371,
-      nubKey = 3204007,
-      taxonID = "synonym",
-      scientificName = "Pseudoperonospora humuli (Miyabe & Takah.) G.W.Wilson",
-      taxonomicStatus = "SYNONYM",
-      acceptedKey = 3204007,
-      acceptedName = "Pseudoperonospora cubensis (Berk. & M.A.Curtis) Rostovzev",
-      acceptedKingdom = "Chromista",
-      acceptedTaxonRank= "species"
-    ) |>
-    # 4. Record needs to be removed because `nubKey` is missing
-    # nubkey = NA
-    dplyr::add_row(
-      taxonKey = 148746536,
-      nubKey = NA,
-      taxonID = "nubkey_missing",
-      scientificName = "Pinus strobus",
-      taxonomicStatus = NA_character_,
-      acceptedKey = NA_real_,
-      acceptedName = NA_character_,
-      acceptedKingdom = "Plantae",
-      acceptedTaxonRank= "species"
-    ) |>
-    # 5. Record needs to be removed because there is no matching distribution,
-    dplyr::add_row(
-      taxonKey = 148746476,
-      nubKey = 5265718,
-      taxonID = "establishmentMeans_not_introduced",
-      scientificName = "Synchytrium endobioticum (Schilb.) Percival",
-      taxonomicStatus = "ACCEPTED",
-      acceptedKey = 5265718,
-      acceptedName = "Synchytrium endobioticum (Schilb.) Percival",
-      acceptedKingdom = "Fungi",
-      acceptedTaxonRank= "species"
-    ) |>
-    # 6. Record needs to be removed because there is no matching distribution
-    dplyr::add_row(
-      taxonKey = 148746414,
-      nubKey = 2284723,
-      taxonID = "distribution_missing",
-      scientificName = "Urnatella gracilis Leidy, 1851",
-      taxonomicStatus = "ACCEPTED",
-      acceptedKey = 2284723,
-      acceptedName = "Urnatella gracilis Leidy, 1851",
-      acceptedKingdom = "Animalia",
-      acceptedTaxonRank= "species"
-    )
-
-  distributions <-
-    # 1. All good
-    data.frame(
-      taxonKey = 148674360,
-      countryCode = "AD",
-      occurrenceStatus = "present",
-      establishmentMeans = "introduced",
-      degreeOfEstablishment = NA_character_,
-      pathway = NA_character_,
-      eventDate = NA_character_,
-      source = NA_character_
-    ) |>
-    # 2. All good
-    dplyr::add_row(
-      taxonKey = 148674355,
-      countryCode = "AD",
-      occurrenceStatus = "present",
-      establishmentMeans = "introduced",
-      degreeOfEstablishment = NA_character_,
-      pathway = NA_character_,
-      eventDate = NA_character_,
-      source = NA_character_
-    ) |>
-    # 3. `taxonKey` need to be replaced by `acceptedKey`
-    dplyr::add_row(
-      taxonKey = 148674371,
-      countryCode = "AD",
-      occurrenceStatus = "present",
-      establishmentMeans = "introduced",
-      degreeOfEstablishment = NA_character_,
-      pathway = NA_character_,
-      eventDate = NA_character_,
-      source = NA_character_
-    ) |>
-    # 4. Record needs to be removed because `nubKey` is missing
-    dplyr::add_row(
-      taxonKey = 148746536,
-      countryCode = "AT",
-      occurrenceStatus = "present",
-      establishmentMeans = "introduced",
-      degreeOfEstablishment = NA_character_,
-      pathway = NA_character_,
-      eventDate = NA_character_,
-      source = NA_character_
-    ) |>
-    # 5. Record needs to be removed because `establishmentMeans` is not
-    # `introduced`
-    dplyr::add_row(
-      taxonKey = 148746476,
-      countryCode = "AT",
-      occurrenceStatus = "present",
-      establishmentMeans = NA_character_,
-      degreeOfEstablishment = NA_character_,
-      pathway = NA_character_,
-      eventDate = NA_character_,
-      source = NA_character_
-    )
-
-  expected_taxa <-
-    # 1. All good
-    data.frame(
-      taxonKey = 148674360,
-      nubKey = 1047536,
-      taxonID = "all_good",
-      scientificName = "Leptinotarsa decemlineata (Say, 1824)",
-      kingdom = "Animalia",
-      taxonRank = "species"
-    ) |>
-    # 2. `scientificName` is replaced with correct backbone name
-    dplyr::add_row(
-      taxonKey = 148674355,
-      nubKey = 8411684,
-      taxonID = "scientificname_different_from_backbone",
-      scientificName = "Monochamus sutor (Linnaeus, 1758)",
-      kingdom = "Animalia",
-      taxonRank = "species"
-    ) |>
-    # 3. `key`s and `scientificName` are replaced with accepted values
-    dplyr::add_row(
-      taxonKey = 3204007,
-      nubKey = 3204007,
-      taxonID = "synonym",
-      scientificName =
-        "Pseudoperonospora cubensis (Berk. & M.A.Curtis) Rostovzev",
-      kingdom = "Chromista",
-      taxonRank = "species"
-    ) |>
-    dplyr::as_tibble()
-
-  expected_distributions <-
-    # 1. All good
-    data.frame(
-      taxonKey = 148674360,
-      nubKey = 1047536,
-      countryCode = "AD",
-      occurrenceStatus = "present",
-      establishmentMeans = "introduced",
-      degreeOfEstablishment = NA_character_,
-      pathway = NA_character_,
-      eventDate = NA_character_,
-      source = NA_character_
-    ) |>
-    # 2. All good
-    dplyr::add_row(
-      taxonKey = 148674355,
-      nubKey = 8411684,
-      countryCode = "AD",
-      occurrenceStatus = "present",
-      establishmentMeans = "introduced",
-      degreeOfEstablishment = NA_character_,
-      pathway = NA_character_,
-      eventDate = NA_character_,
-      source = NA_character_
-    ) |>
-    # 3. `taxonKey` is replaced by `acceptedKey`
-    dplyr::add_row(
-      taxonKey = 3204007,
-      nubKey = 3204007,
-      countryCode = "AD",
-      occurrenceStatus = "present",
-      establishmentMeans = "introduced",
-      degreeOfEstablishment = NA_character_,
-      pathway = NA_character_,
-      eventDate = NA_character_,
-      source = NA_character_
-    ) |>
-    dplyr::as_tibble()
-
-  expected_notes <-
-    data.frame(
-      taxonID = "scientificname_different_from_backbone",
-      taxonKey = 148674355,
-      scientificName = "Monochamus sutor (LinnÃ©, 1758)",
-      action = "scientificName_replaced_by_backbone_name",
-      acceptedKey = 8411684,
-      acceptedName = "Monochamus sutor (Linnaeus, 1758)"
-    ) |>
-    dplyr::add_row(
-      taxonID = "synonym",
-      taxonKey = 148674371,
-      scientificName = "Pseudoperonospora humuli (Miyabe & Takah.) G.W.Wilson",
-      action = "merged_with_accepted",
-      acceptedKey = 3204007,
-      acceptedName = "Pseudoperonospora cubensis (Berk. & M.A.Curtis) Rostovzev"
-    ) |>
-    dplyr::add_row(
-      taxonID = "nubkey_missing",
-      taxonKey = 148746536,
-      scientificName = "Pinus strobus",
-      action = "not_matched_with_backbone",
-      acceptedKey = NA_real_,
-      acceptedName = NA_character_
-    ) |>
-    dplyr::add_row(
-      taxonID = "establishmentMeans_not_introduced",
-      taxonKey = 148746476,
-      scientificName = "Synchytrium endobioticum (Schilb.) Percival",
-      action = "filtered_on_establishmentMeans" ,
-      acceptedKey = 5265718,
-      acceptedName = "Synchytrium endobioticum (Schilb.) Percival"
-    ) |>
-    dplyr::add_row(
-      taxonID = "distribution_missing",
-      taxonKey = 148746414,
-      scientificName = "Urnatella gracilis Leidy, 1851",
-      action = "no_matching_distribution",
-      acceptedKey = 2284723,
-      acceptedName = "Urnatella gracilis Leidy, 1851"
-    ) |>
-    dplyr::as_tibble()
-
-  output <- filter_data(taxa, distributions, establishment_means = "introduced")
-  expect_equal(output$taxa, expected_taxa)
-  expect_equal(output$distributions, expected_distributions)
-  expect_equal(output$notes, expected_notes)
-})
-
 test_that("filter_data() filters on establishmentMeans", {
   skip_if_offline()
   vcr::local_cassette("filter_ants")
 
-  datasetKey <- "32afaa9d-a27f-4885-b30c-ce08c34e1efb"
+  datasetKey <- 287027
   taxa <- get_taxa(datasetKey)
   distributions <- get_distributions(datasetKey, taxa)
   output_native <- filter_data(
@@ -402,4 +146,240 @@ test_that("filter_data() filters on establishmentMeans", {
     unique(output_null$distributions$establishmentMeans),
     c("native", "introduced")
   )
+})
+
+test_that("filter_data() returns the expected output for a dummy checklist", {
+  taxa <-
+    # 1. All good
+    dplyr::tibble(
+      usage_id = "64KGJ",
+      taxonID = "all_good",
+      scientificName = "Acipenser ruthenus Linnaeus, 1758",
+      taxonomicStatus = "accepted",
+      acceptedKey = "64KGJ",
+      acceptedName = "Acipenser ruthenus Linnaeus, 1758",
+      acceptedTaxonRank = "species"
+    ) |>
+    # 2. `scientificName` need to be replaced with correct COL name
+    dplyr::add_row(
+      usage_id = "44646",
+      taxonID = "scientificname_different_from_col",
+      scientificName = "Monochamus sutor (LinnÃ©, 1758)",
+      taxonomicStatus = "accepted",
+      acceptedKey = "44646",
+      acceptedName = "Monochamus sutor (Linnaeus, 1758)",
+      acceptedTaxonRank = "species"
+    ) |>
+    # 3. `key`s and `scientificName` need to be replaced with accepted values
+    dplyr::add_row(
+      usage_id = "9CMQ7",
+      taxonID = "synonym", #1004
+      scientificName = "Acacia cyanophylla",
+      taxonomicStatus = "synonym",
+      acceptedKey = "64BRL",
+      acceptedName = "Acacia saligna (Labill.) H.L.Wendl.",
+      acceptedTaxonRank = "species"
+    ) |>
+    # 4. Record needs to be removed because `usage_id` is missing
+    # (no match with COL)
+    dplyr::add_row(
+      usage_id = NA_character_,
+      taxonID = "no_usage_id",
+      scientificName = "Mystery mystery",
+      taxonomicStatus = NA_character_,
+      acceptedKey = NA_character_,
+      acceptedName = NA_character_,
+      acceptedTaxonRank = NA_character_
+    ) |>
+    # 5. Record needs to be removed because there is no matching distribution
+    dplyr::add_row(
+      usage_id = "7DRXB",
+      taxonID = "distribution_missing",
+      scientificName = "Urnatella gracilis Leidy, 1851",
+      taxonomicStatus = "accepted",
+      acceptedKey = "7DRXB",
+      acceptedName = "Urnatella gracilis Leidy, 1851",
+      acceptedTaxonRank = "species"
+    ) |>
+    # 6. Record needs to be removed because `establishmentMeans` is not in the filter
+    dplyr::add_row(
+      usage_id = "7B8WM",
+      taxonID = "establishmentMeans_not_introduced",
+      scientificName = "Synchytrium endobioticum (Schilb.) Percival",
+      taxonomicStatus = "accepted",
+      acceptedKey = "7B8WM",
+      acceptedName = "Synchytrium endobioticum (Schilb.) Percival",
+      acceptedTaxonRank = "species"
+    )
+
+  distributions <-
+    # 1. All good
+    dplyr::tibble(
+      taxonID = "all_good",
+      countryCode = "BE",
+      establishmentMeans = "introduced",
+      degreeOfEstablishment = "casual",
+      pathway = "aquacultureMariculture",
+      eventDate = 2000,
+      source = NA_character_
+    ) |>
+    dplyr::add_row(
+      taxonID = "all_good",
+      countryCode = "BE",
+      establishmentMeans = "introduced",
+      degreeOfEstablishment = "casual",
+      pathway = "pet",
+      eventDate = 2000,
+      source = NA_character_
+    ) |>
+    dplyr::add_row(
+      taxonID = "scientificname_different_from_col",
+      countryCode = "AD",
+      establishmentMeans = "introduced",
+      degreeOfEstablishment = NA_character_,
+      pathway = NA_character_,
+      eventDate = NA_integer_,
+      source = NA_character_
+    ) |>
+    dplyr::add_row(
+      taxonID = "synonym",
+      countryCode = "AL",
+      establishmentMeans = "introduced",
+      degreeOfEstablishment = NA_character_,
+      pathway = NA_character_,
+      eventDate = NA_integer_,
+      source = NA_character_
+    ) |>
+    # 4. Record needs to be removed because `usage_id` is missing
+    dplyr::add_row(
+      taxonID = "no_usage_id",
+      countryCode = "AT",
+      establishmentMeans = "introduced",
+      degreeOfEstablishment = NA_character_,
+      pathway = NA_character_,
+      eventDate = NA_integer_,
+      source = NA_character_
+    ) |>
+    # 5. Record needs to be removed because `establishmentMeans` is not
+    # `introduced`
+    dplyr::add_row(
+      taxonID = "establishmentMeans_not_introduced",
+      countryCode = "AT",
+      establishmentMeans = NA_character_,
+      degreeOfEstablishment = NA_character_,
+      pathway = NA_character_,
+      eventDate = NA_integer_,
+    )
+
+  expected_taxa <-
+    # 1. All good
+    dplyr::tibble(
+      taxonID = "all_good",
+      taxonKey = "64KGJ",
+      scientificName = "Acipenser ruthenus Linnaeus, 1758",
+      taxonRank = "species"
+    ) |>
+    # 2. `scientificName` is replaced with correct backbone name
+    dplyr::add_row(
+      taxonID = "scientificname_different_from_col",
+      taxonKey = "44646",
+      scientificName = "Monochamus sutor (Linnaeus, 1758)",
+      taxonRank = "species"
+    ) |>
+    # 3. `taxonKey` and `scientificName` are replaced with accepted values
+    dplyr::add_row(
+      taxonID = "synonym",
+      taxonKey = "64BRL",
+      scientificName = "Acacia saligna (Labill.) H.L.Wendl.",
+      taxonRank = "species"
+    )
+
+  expected_distributions <-
+    dplyr::tibble(
+      taxonID = "all_good",
+      taxonKey = "64KGJ",
+      countryCode = "BE",
+      establishmentMeans = "introduced",
+      degreeOfEstablishment = "casual",
+      pathway = "aquacultureMariculture",
+      eventDate = 2000,
+      source = NA_character_
+    ) |>
+    dplyr::add_row(
+      taxonID = "all_good",
+      taxonKey = "64KGJ",
+      countryCode = "BE",
+      establishmentMeans = "introduced",
+      degreeOfEstablishment = "casual",
+      pathway = "pet",
+      eventDate = 2000,
+      source = NA_character_
+    ) |>
+    dplyr::add_row(
+      taxonID = "scientificname_different_from_col",
+      taxonKey = "44646",
+      countryCode = "AD",
+      establishmentMeans = "introduced",
+      degreeOfEstablishment = NA_character_,
+      pathway = NA_character_,
+      eventDate = NA_integer_,
+      source = NA_character_
+    ) |>
+    dplyr::add_row(
+      taxonID = "synonym",
+      taxonKey = "64BRL",
+      countryCode = "AL",
+      establishmentMeans = "introduced",
+      degreeOfEstablishment = NA_character_,
+      pathway = NA_character_,
+      eventDate = NA_integer_,
+      source = NA_character_
+    )
+
+  expected_notes <-
+    dplyr::tibble(
+      taxonID = "scientificname_different_from_col",
+      usage_id = "44646",
+      scientificName = "Monochamus sutor (LinnÃ©, 1758)",
+      action = "scientificName_replaced_by_col_name",
+      acceptedKey = "44646",
+      acceptedName = "Monochamus sutor (Linnaeus, 1758)"
+    ) |>
+    dplyr::add_row(
+      taxonID = "synonym",
+      usage_id = "9CMQ7",
+      scientificName = "Acacia cyanophylla",
+      action = "merged_with_accepted",
+      acceptedKey = "64BRL",
+      acceptedName = "Acacia saligna (Labill.) H.L.Wendl."
+    ) |>
+    dplyr::add_row(
+      taxonID = "no_usage_id",
+      usage_id = NA_character_,
+      scientificName = "Mystery mystery",
+      action = "not_matched_with_col",
+      acceptedKey = NA_character_,
+      acceptedName = NA_character_
+    ) |>
+    dplyr::add_row(
+      taxonID = "distribution_missing",
+      usage_id = "7DRXB",
+      scientificName = "Urnatella gracilis Leidy, 1851",
+      action = "no_matching_distribution",
+      acceptedKey = "7DRXB",
+      acceptedName = "Urnatella gracilis Leidy, 1851"
+    ) |>
+    dplyr::add_row(
+      taxonID = "establishmentMeans_not_introduced",
+      usage_id = "7B8WM",
+      scientificName = "Synchytrium endobioticum (Schilb.) Percival",
+      action = "filtered_on_establishmentMeans",
+      acceptedKey = "7B8WM",
+      acceptedName = "Synchytrium endobioticum (Schilb.) Percival"
+    )
+
+  output <- filter_data(taxa, distributions, establishment_means = "introduced")
+  expect_equal(output$taxa, expected_taxa)
+  expect_equal(output$distributions, expected_distributions)
+  expect_equal(output$notes, expected_notes)
 })
