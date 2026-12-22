@@ -35,8 +35,8 @@
 #' "heterotypic synonym", "homotypic synonym", "misapplied" or
 #' "proparte synonym).
 #'
-#' `scientificName` is replaced with the scientific name matching the GBIF
-#' backbone.
+#' `scientificName` is replaced with the scientific name matching the Catalogue
+#' of life (col).
 #' @section Taxa details:
 #' The `taxa` data frame in the output list has 6 variables:
 #' - `taxonKey`: COL  taxon key of `scientificName`. This value is replaced with
@@ -90,7 +90,7 @@ filter_data <- function(taxa, distributions, establishment_means = NULL) {
     ) |>
     dplyr::mutate(
       action = dplyr::case_when(
-        is.na(.data$usage_id) ~ "not_matched_with_COL",
+        is.na(.data$usage_id) ~ "not_matched_with_col",
         !(.data$taxonID %in% distributions$taxonID) ~
           "no_matching_distribution",
         !(.data$establishmentMeans %in% establishment_means) &
@@ -98,7 +98,7 @@ filter_data <- function(taxa, distributions, establishment_means = NULL) {
           "filtered_on_establishmentMeans",
         .data$taxonomicStatus %in% synonyms ~ "merged_with_accepted",
         .data$scientificName != .data$acceptedName ~
-          "scientificName_replaced_by_backbone_name"
+          "scientificName_replaced_by_col_name"
       )
     ) |>
     dplyr::rename(taxonRank = "acceptedTaxonRank") |>
@@ -115,7 +115,7 @@ filter_data <- function(taxa, distributions, establishment_means = NULL) {
     dplyr::filter(!is.na(.data$action)) |>
     dplyr::mutate(
       acceptedName = dplyr::if_else(
-        .data$action == "not_matched_with_backbone", NA_character_, .data$acceptedName
+        .data$action == "not_matched_with_col", NA_character_, .data$acceptedName
       )
     ) |>
     dplyr::select(
@@ -128,7 +128,7 @@ filter_data <- function(taxa, distributions, establishment_means = NULL) {
     df_full_join |>
     dplyr::filter(
       is.na(.data$action) | .data$action %in% c(
-        "scientificName_replaced_by_backbone_name", "merged_with_accepted"
+        "scientificName_replaced_by_col_name", "merged_with_accepted"
         )
       ) |>
     dplyr::mutate(

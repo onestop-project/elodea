@@ -52,8 +52,8 @@ Synonyms are replaced by the accepted taxa they are synonyms of (i.e.,
 "heterotypic synonym", "homotypic synonym", "misapplied" or
 "proparte synonym).
 
-\code{scientificName} is replaced with the scientific name matching the GBIF
-backbone.
+\code{scientificName} is replaced with the scientific name matching the Catalogue
+of life (col).
 }
 
 \section{Taxa details}{
